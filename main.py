@@ -312,22 +312,23 @@ class TelegramGUI:
             
             # Intercept Teacher Admin Command Strings
             if "[CMD]" in line:
-                if "LOCK_PRESETS" in line:
-                    self.lock_states["standard_presets"] = "disabled"
-                    self.log_activity("🔒 SERVER COMMAND: Presets LOCKED by instructor.")
+                
 
-                elif "UNLOCK_PRESETS" in line:
+                if "UNLOCK_PRESETS" in line:
                     self.lock_states["standard_presets"] = "normal"
                     self.log_activity("🔒 SERVER COMMAND: Presets UNLOCKED by instructor.")
-
-                if "LOCK_DICTS" in line:
-                    self.lock_states["dict_btn"] = "disabled"
-                    self.dict_btn.config(state= self.lock_states["dict_btn"])
-                    self.log_activity("🔒 SERVER COMMAND: Translation Engine Settings LOCKED by instructor.")
-                elif "UNLOCK_DICTS" in line:
+                elif "LOCK_PRESETS" in line:
+                    self.lock_states["standard_presets"] = "disabled"
+                    self.log_activity("🔒 SERVER COMMAND: Presets LOCKED by instructor.")
+                
+                if "UNLOCK_DICTS" in line:
                     self.lock_states["dict_btn"] = "normal"
                     self.dict_btn.config(state= self.lock_states["dict_btn"])
                     self.log_activity("🔓 SERVER COMMAND: Translation Engine Settings UNLOCKED by instructor.")
+                elif "LOCK_DICTS" in line:
+                    self.lock_states["dict_btn"] = "disabled"
+                    self.dict_btn.config(state= self.lock_states["dict_btn"])
+                    self.log_activity("🔒 SERVER COMMAND: Translation Engine Settings LOCKED by instructor.")
                 continue
 
             # Standard Peer Transmission Log

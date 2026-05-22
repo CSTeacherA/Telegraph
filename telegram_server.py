@@ -72,14 +72,20 @@ def admin_terminal_loop():
     while True:
         try:
             cmd = input().strip().lower()
-            if cmd == "lock":
-                print("[ADMIN] Sending LOCK command to all clients...")
+            if cmd == "lock presets":
+                print("[ADMIN] Sending LOCK_PRESETS command to all clients...")
+                broadcast("[CMD] LOCK_PRESETS\n")
+            elif cmd == "unlock presets":
+                print("[ADMIN] Sending UNLOCK_PRESETS command to all clients...")
+                broadcast("[CMD] UNLOCK_PRESETS\n")
+            elif cmd == "lock dicts":
+                print("[ADMIN] Sending LOCK_DICTS command to all clients...")
                 broadcast("[CMD] LOCK_DICTS\n")
-            elif cmd == "unlock":
-                print("[ADMIN] Sending UNLOCK command to all clients...")
+            elif cmd == "unlock dicts":
+                print("[ADMIN] Sending UNLOCK_DICTS command to all clients...")
                 broadcast("[CMD] UNLOCK_DICTS\n")
             elif cmd:
-                print(f"[ADMIN] Unknown command '{cmd}'. Use 'lock' or 'unlock'.")
+                print(f"[ADMIN] Unknown command '{cmd}'. Use 'lock dicts', 'lock presets' or 'unlock dicts', 'unlock presets'.")
         except (KeyboardInterrupt, SystemExit):
             break
 
